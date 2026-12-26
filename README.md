@@ -39,14 +39,12 @@ Most planner apps lock you into rigid workflows, monthly subscriptions, or cloud
 
 ## Preview
 
-<!-- Replace with a screenshot or GIF of your generated planner app -->
 <div align="center">
-  <img src="assets/preview.png" alt="App Preview" width="280" />
+  <img src="assets/home.jpg" alt="Home" width="23%" />
+  <img src="assets/habits.jpg" alt="Habits" width="23%" />
+  <img src="assets/tools.jpg" alt="Tools" width="23%" />
+  <img src="assets/settings.jpg" alt="Settings" width="23%" />
 </div>
-
-<details>
-<summary><strong>Repository Structure</strong></summary>
-
 ```text
 claude-skills/
 ├── assets/
