@@ -4,15 +4,17 @@ Data safety comes first: a planner with fewer features and reliable data beats t
 
 ## Before you open a pull request
 
-Run all three from the repository folder. All must pass.
+Run all five from the repository folder. All must pass.
 
 ```
 node planner-architect/scripts/check-data.mjs tests/demo-app --previous tests/old-app
 node tests/mutation-check.mjs
 python3 tests/browser_test.py
+node planner-architect/scripts/check-data.mjs demo
+python3 tests/demo_test.py
 ```
 
-The first two need Node 18 or later. The last needs `pip install playwright` and `playwright install chromium`. If you changed `assets/data-core.js`, copy it to `tests/demo-app/data-core.js` first.
+The `node` ones need Node 18 or later. The `python3` ones need `pip install playwright` and `playwright install chromium`. If you changed `assets/data-core.js`, copy it to `tests/demo-app/` and `demo/` first. If you changed anything in `demo/`, raise `RELEASE` in `demo/sw.js`, or installed copies keep the old version.
 
 ## Rules
 
