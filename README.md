@@ -1,164 +1,136 @@
- <div align="center">
-
-  <img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/banner.jpg" alt="Lifeplanner Architect Banner" width="100%" />
-
-  <br />
-
-  <h1>Claude Skills</h1>
-
-  **Small tools. Better workflows.**
-
-  An open-source collection of practical Claude skills, built to turn ideas into useful tools.
-
-  <br />
-
-  <img src="https://img.shields.io/badge/Platform-Claude%20Skills-D97757?style=flat-square" />
-  <img src="https://img.shields.io/badge/License-MIT-8B75F5?style=flat-square" />
-  <img src="https://img.shields.io/badge/Status-Developing-8993A4?style=flat-square" />
+  <div align="center">
+  <img src="assets/banner.jpg" alt="Lifeplanner Architect Banner" width="100%" />
 
   <br /><br />
 
-  [Explore the project](#lifeplanner-architect) · [How it works](#how-it-works) · [Installation](#installation)
+  <h1>Lifeplanner Architect</h1>
+
+  **Build your own productivity system with Claude.**
+
+  A personal planner, designed around your life. No coding experience required.
+
+  <br />
+
+  <img src="https://img.shields.io/badge/Platform-Claude%20Skills-D97757?style=flat-square" alt="Claude Skills" />
+  <img src="https://img.shields.io/badge/Privacy-Local--First-1A1917?style=flat-square" alt="Local First" />
+  <img src="https://img.shields.io/badge/Offline-Ready-1A1917?style=flat-square" alt="Offline Ready" />
+  <img src="https://img.shields.io/badge/Code-Zero%20Required-1A1917?style=flat-square" alt="No Code Required" />
+
+  <br /><br />
+
+  [How it works](#how-it-works) · [Features](#features) · [Installation](#installation)
 
 </div>
 
 ---
 
-## About this repository
+## What is Lifeplanner Architect?
 
-Claude Skills is an independent collection of skills designed to make Claude more useful in everyday situations.
+**Lifeplanner Architect** is a Claude skill that helps you create your own personalised productivity planner through natural-language instructions.
 
-The idea is straightforward: identify a real problem, design a structured workflow around it, and make that workflow accessible to anyone.
+Instead of adapting your life to a generic productivity app, you build an environment around your routines, priorities and goals.
 
-No unnecessary complexity. No skills just for the sake of having more skills.
+The result is a mobile-first, local-first planner designed to live on your phone's Home Screen.
 
-Each project should be practical, understandable and transparent about what it can and cannot do.
+No coding experience required.
 
----
+## How It Works
 
-<a id="lifeplanner-architect"></a>
+<img src="assets/00-workflow.jpg" alt="00 - How It Works Workflow" width="100%" />
 
-## 01 — Lifeplanner Architect
+Describe the system you want. Claude guides the process of designing and building your personalised planner.
 
-<div align="center">
+## Features
 
-  **Your life, organised around the way you actually live.**
+### 01 — Today View
 
-</div>
+<img src="assets/01-today.jpg" alt="01 - Today Screen" width="100%" />
 
-Lifeplanner Architect is a Claude skill that guides users through building their own personal planner app using natural language.
+*Daily task lists, quick-capture bar, and persistent habit streak tracking designed for immediate action.*
 
-It is designed for people who want a personalised productivity system without needing to know how to code.
+### 02 — Habits & Consistency
 
-### What can you build?
+<img src="assets/02-habits.jpg" alt="02 - Habits Screen" width="100%" />
 
-- **Daily planning:** Organise tasks and manage your day.
-- **Habit tracking:** Monitor consistency and build routines.
-- **Focus tools:** Use a Pomodoro timer, scratchpad and reflection journal.
-- **Privacy controls:** Keep your data locally, with backup and restore options.
-- **Mobile experience:** Access your planner from your phone's Home Screen.
+*A 7-day visual grid to track multiple habits, monitor weekly completion rates, and protect your streak.*
 
----
+### 03 — Focus Tools
 
-## How it works
+<img src="assets/03-tools.jpg" alt="03 - Tools Screen" width="100%" />
 
-<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/00-workflow.jpg" alt="Lifeplanner Architect workflow" width="100%" />
+*Integrated 25-minute Pomodoro timer, rapid scratchpad, daily reflection journal, and local backup utility.*
 
-The skill guides Claude through the process of understanding your needs, designing your planner and building a personalised application.
+### 04 — Privacy & Settings
 
-You describe what you need. Claude helps turn that description into a working planning environment.
+<img src="assets/04-settings.jpg" alt="04 - Settings Screen" width="100%" />
+
+*100% offline local storage, JSON backup export/restore, dark mode, and customizable accent themes.*
 
 ---
 
-## Inside the planner
+## Built Around Your Needs
 
-### 01 — Today
+Lifeplanner Architect is designed around a few fundamental principles:
 
-<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/01-today.jpg" alt="Today view" width="100%" />
+| Principle | Description |
+|---|---|
+| Personalisation | A planner adapted to your routines and priorities. |
+| Simplicity | A straightforward interface without unnecessary distractions. |
+| Privacy | Your information stays under your control. |
+| Accessibility | No programming experience needed to get started. |
+| Flexibility | A system that can evolve as your needs change. |
 
-Your daily command centre: tasks, quick capture and habit progress, all in one place.
+## Privacy & Data Ownership
 
-### 02 — Habits
+The planner follows a local-first approach:
 
-<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/02-habits.jpg" alt="Habits and consistency view" width="100%" />
+- Data is stored locally on your device.
+- No account is required.
+- No cloud synchronisation is required.
+- JSON export and restore functionality provides data portability.
+- Offline use is a core design objective.
 
-A visual weekly overview to track habits, monitor completion and build consistency over time.
-
-### 03 — Focus tools
-
-<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/03-tools.jpg" alt="Focus tools view" width="100%" />
-
-Pomodoro timer, scratchpad, daily reflection and backup utilities designed to keep everything in one environment.
-
-### 04 — Settings & privacy
-
-<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/04-settings.jpg" alt="Settings and privacy view" width="100%" />
-
-Local storage, JSON backup and restore, dark mode and custom accent themes.
-
----
-
-## Privacy first
-
-Lifeplanner Architect follows a local-first approach.
-
-- Your planner data is stored locally.
-- No account or cloud synchronisation is required.
-- Backup and restore options help you retain control of your information.
-- The application is designed to work offline.
-
-> **Beta notice:** The planner has not yet been verified on physical iPhone and Android devices. Keep independent backups of important information.
-
----
+**Important:** Keep independent backups of important information. Physical-device compatibility and behaviour should be verified before relying on the planner as your only data store.
 
 ## Installation
 
-1. Open the [Lifeplanner Architect folder](lifeplanner-architect-repo/lifeplanner-architect-repo/).
+1. Open the `lifeplanner-architect` skill folder.
 2. Read the `SKILL.md` file.
-3. Follow the installation instructions for your Claude environment.
-4. Start describing the planner you want to build.
+3. Follow the instructions for installing the skill in your Claude environment.
+4. Describe the planner you want to create.
+5. Let Claude guide you through the building process.
 
----
+## Project Status
 
-## Project philosophy
+Lifeplanner Architect is an evolving project.
 
-| Principle | What it means |
-|---|---|
-| Practicality | Solve real problems instead of adding unnecessary features. |
-| Accessibility | Make useful workflows available to people without coding experience. |
-| Transparency | Be clear about limitations and what has actually been tested. |
-| User control | Give users control over their data and their tools. |
-| Continuous improvement | Improve projects through feedback and real-world usage. |
+The focus is on improving reliability, documentation, usability and the overall experience through testing and feedback.
 
----
+## Roadmap
 
-## What's next?
-
-This repository will grow over time as new skills are developed and tested.
-
-The priority is quality over quantity: every new addition should have a clear purpose and provide genuine value.
-
-- [x] Publish Lifeplanner Architect
-- [ ] Improve documentation and onboarding
-- [ ] Collect feedback and refine existing skills
-- [ ] Develop additional practical Claude skills
-
----
+- [x] Develop the initial Lifeplanner Architect skill.
+- [x] Create the first planner feature set.
+- [x] Implement local-first data management and backup workflows.
+- [ ] Expand testing across devices and browsers.
+- [ ] Improve onboarding and documentation.
+- [ ] Refine features based on user feedback.
 
 ## Contributing
 
-Have an idea, suggestion or improvement?
+Ideas, suggestions and constructive feedback are welcome.
 
-Contributions and constructive feedback are welcome. The goal is to build useful open-source tools together.
+If you find a problem or have an idea for improvement, feel free to open an issue or contribute to the project.
+
+## License
+
+This project is distributed under the MIT License.
 
 ---
 
 <div align="center">
 
-  **Built independently. Improved in the open.**
+  **Your system. Your routines. Your life.**
 
-  <sub>Released under the MIT License.</sub>
-
-  <sub>Not affiliated with or endorsed by Anthropic.</sub>
+  <sub>Built with Claude. Designed for everyday life.</sub>
 
 </div>
