@@ -1,11 +1,11 @@
 ---
-name: lifeplanner-architect
+name: planner-architect
 description: Builds, installs or modifies a personal planner app (tasks and habits; goals, calendar or study planning on request) that people who don't code can open from their phone's Home Screen, and keeps their data safe across updates. Use when someone wants to build, install or change an app or tool on their phone for to-dos, habits, goals, exams or study sessions, or to change a planner app that already holds their data. Not for organizing, planning or scheduling something without building an app (for example "help me organize my exam in three weeks"), for fixing a developer's own project, or for apps with accounts, teams or app-store release.
 license: MIT
 compatibility: Needs code execution with Node.js 18 or later for the data check.
 ---
 
-# Lifeplanner Architect
+# Planner Architect
 
 The person does not code. Write the reply **and the app** in their language. Avoid jargon: say "the app's memory on your phone", "backup file", "the app works offline".
 
@@ -122,7 +122,7 @@ On Today, show a small reminder while `backupStatus().remind` is true.
 
 ## 5. Check, then report
 
-1. Run `node scripts/check-data.mjs <app-folder>` (updates: add `--previous <old-folder>`). Fix every FAIL and run it again.
+1. From this skill's folder, run `node scripts/check-data.mjs <app-folder>` (updates: add `--previous <old-folder>`). Fix every FAIL and run it again.
 2. If you can open a browser: at 390 and 320 px, add an item, reload, export, import, look at light and dark, read the console.
 3. Give the publishing, installing and updating steps from [references/publishing.md](references/publishing.md), adapted to their phone.
 4. Deliver the folder as a zip. End with what you built, what you checked and **what you did not test**. A real phone is always on that list until the person has tried it. Don't call it finished before that.

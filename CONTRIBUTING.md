@@ -7,7 +7,7 @@ Data safety comes first: a planner with fewer features and reliable data beats t
 Run all three from the repository folder. All must pass.
 
 ```
-node lifeplanner-architect/scripts/check-data.mjs tests/demo-app --previous tests/old-app
+node planner-architect/scripts/check-data.mjs tests/demo-app --previous tests/old-app
 node tests/mutation-check.mjs
 python3 tests/browser_test.py
 ```
