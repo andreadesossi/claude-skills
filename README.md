@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="#try-the-demo">Demo</a> ·
   <a href="#install">Install</a> ·
   <a href="#what-to-say-to-claude">What to say</a> ·
   <a href="#what-you-can-get">Features</a> ·
@@ -30,9 +31,20 @@
 > [!NOTE]
 > This is an early version. It has been tested in a desktop browser (Chromium), **not yet on a real iPhone or Android phone**.
 
+## Try the demo
+
+**[Open the demo on your phone](https://andreadesossi.github.io/planner-architect/demo/)**, then add it to your Home Screen:
+
+- **iPhone:** in Safari, **Share > Add to Home Screen > Add**.
+- **Android:** in Chrome, **⋮ > Install and create shortcut > Install**.
+
+It starts empty. Tap **Add sample data** to fill it with invented tasks and habits, and remove them in **Settings** when you are done. What you type stays on your phone.
+
 ## How it works
 
 <img src="docs/images/00-workflow.jpg" alt="From prompt to app: describe your routine, the skill generates the app, install it on the Home Screen, use it offline." width="100%">
+
+<sub>The chat on the left is an example, shortened.</sub>
 
 | Step | You | Claude |
 |:-:|---|---|
@@ -125,34 +137,37 @@ This is my planner app. Add tags to the tasks, without losing what I already hav
 
 ## What you can get
 
-The pictures below are **design concepts, not screenshots** of a finished app. Yours will look different, because it is built from what you ask.
+These are **real screenshots of the [demo](demo/)**, filled with invented sample data. The phone frame and the notes around it are added. Your app will look different, because it is built from what you ask.
 
 ### Today
 
-<img src="docs/images/01-today.jpg" alt="Concept of the Today screen: habit progress, a task list with times, and a bar to add a task." width="100%">
+<img src="docs/images/01-today.jpg" alt="Today screen of the demo: habit progress, a task list with times, and a bar to add a task." width="100%">
 
-Always the first screen: today's tasks and habits, and a quick way to add a task.
+Always the first screen: today's tasks and habits, and a quick way to add a task. Tap a task to change its text, day or time.
 
 ### Habits
 
-<img src="docs/images/02-habits.jpg" alt="Concept of the Habits screen: weekly completion and a seven-day grid for each habit." width="100%">
+<img src="docs/images/02-habits.jpg" alt="Habits screen of the demo: completion of the week, current streak and seven days for each habit." width="100%">
 
-One tap to check in. Every check-in is saved by day, so the app can show your week.
+One tap to check in. Every check-in is saved by day, so you can also fill in a day you forgot.
 
 ### Tools
 
-<img src="docs/images/03-tools.jpg" alt="Concept of the Tools screen: focus timer, quick note, streak calculator, daily reflection and data export." width="100%">
+<img src="docs/images/03-tools.jpg" alt="Tools screen of the demo: focus timer, quick note, streaks, daily reflection and backup." width="100%">
 
 Extras such as a focus timer or quick notes are **added only if you ask**. So are goals, a calendar view and study planning.
 
 ### Settings
 
-<img src="docs/images/04-settings.jpg" alt="Concept of the Settings screen: export, restore, appearance and preferences." width="100%">
+<img src="docs/images/04-settings.jpg" alt="Three demo screens: Settings, the preview shown before an import, and the calendar file." width="100%">
 
-Export a backup file, import it with a preview, and go back to an automatic safety copy.
+Export a backup file, import it with a preview, and go back to an automatic safety copy. The app can't send reminders, so it makes a file for your phone's calendar instead.
 
-> [!IMPORTANT]
-> This concept also shows **Daily reminders** and a **Home Screen Widget**. The apps built with this skill **can't do either**. For alerts, Claude can make a file for your phone's calendar instead.
+### Look
+
+<img src="docs/images/05-looks.jpg" alt="Three demo screens in different looks: light terracotta, light green and dark blue." width="100%">
+
+Ask for the style you like. The demo starts dark and can also follow the phone.
 
 ### At a glance
 
@@ -175,15 +190,17 @@ The reasons, with sources and dates, are in [phone-limits.md](planner-architect/
 
 ## Tests
 
-Run again on 2026-12-26 after the files were reorganized:
+Run on 2026-12-26:
 
 | Test | What it covers | Result |
 |---|---|:-:|
 | `check-data.mjs` | Updates, damaged data, failed updates, wrong files, offline files | 35 of 35 |
 | `mutation-check.mjs` | Puts 27 known bugs back, one at a time, to prove the checks notice | 27 of 27 |
 | `browser_test.py` | Real browser storage: updating an old app, offline use, two windows, backup | 16 of 16 |
+| `check-data.mjs` on the demo | The same data checks, on the app shown on this page | 31 of 31 |
+| `demo_test.py` | Every function of the demo, small screens, large text, contrast, offline use | 21 of 21 |
 
-**Not tested yet:** real phones, Safari, other Claude models, and a complete app built with the current instructions.
+**Not tested yet:** real phones, Safari and other Claude models. The demo follows the current instructions, but Claude built it while working on this repository, not from a single message in a normal chat.
 
 **There is no evidence yet that this skill does better than a good prompt.** A comparison was planned and stopped early to limit usage, before anything was graded.
 
@@ -215,12 +232,14 @@ planner-architect/              the skill: this is the folder to upload
 │   ├── phone-limits.md         iPhone and Android limits, with sources
 │   └── publishing.md           publish, install, update, move
 └── scripts/check-data.mjs      checks export, import and updates
+demo/                           the app in the screenshots, ready to try
 tests/
-├── demo-app/                   a small planner built on data-core.js
+├── demo-app/                   a tiny app without design, only for the data tests
 ├── old-app/                    an older planner, to test taking over its data
 ├── CRITERIA.md                 pass/fail criteria
 ├── mutation-check.mjs
-└── browser_test.py
+├── browser_test.py
+└── demo_test.py                uses every function of the demo
 docs/images/                    the pictures on this page
 ```
 
