@@ -1,136 +1,100 @@
-  <div align="center">
-  <img src="assets/banner.jpg" alt="Lifeplanner Architect Banner" width="100%" />
+# Claude Skills
 
-  <br /><br />
+Free, open-source Skills for Claude by Andrea De Sossi.
 
-  <h1>Lifeplanner Architect</h1>
+| Skill | What it does | Status |
+|---|---|---|
+| [Lifeplanner Architect](lifeplanner-architect/SKILL.md) | Helps people who don't code build their own planner app for the phone's Home Screen | Early version, not yet tried on a real phone |
 
-  **Build your own productivity system with Claude.**
+# Lifeplanner Architect
 
-  A personal planner, designed around your life. No coding experience required.
+Build your own planner with Claude: a small web app that opens from your phone's Home Screen, works offline, and is built to keep its data through updates. No coding needed.
 
-  <br />
+This is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic.
 
-  <img src="https://img.shields.io/badge/Platform-Claude%20Skills-D97757?style=flat-square" alt="Claude Skills" />
-  <img src="https://img.shields.io/badge/Privacy-Local--First-1A1917?style=flat-square" alt="Local First" />
-  <img src="https://img.shields.io/badge/Offline-Ready-1A1917?style=flat-square" alt="Offline Ready" />
-  <img src="https://img.shields.io/badge/Code-Zero%20Required-1A1917?style=flat-square" alt="No Code Required" />
+## Who it is for
 
-  <br /><br />
+Anyone who uses Claude, doesn't program, and wants their own planner. Claude replies in your language.
 
-  [How it works](#how-it-works) · [Features](#features) · [Installation](#installation)
+## What it does
 
-</div>
+- Builds tasks and habits with a "Today" screen. Goals, a calendar view and study planning are added only if you ask.
+- Tells you the limits first: no reliable reminders of its own, data only on your phone, backups needed.
+- Gives every app the same data module: versioned data, migrations, automatic safety copies, readable backup files, import with a preview.
+- Updates an app that already holds your data without starting over.
+- Explains how to publish it for free, install it and update it.
 
----
+Not included: accounts, sync between devices, payments, team features, app stores.
 
-## What is Lifeplanner Architect?
+## Install
 
-**Lifeplanner Architect** is a Claude skill that helps you create your own personalised productivity planner through natural-language instructions.
+You need Claude with Skills and code execution turned on.
 
-Instead of adapting your life to a generic productivity app, you build an environment around your routines, priorities and goals.
+1. Download this repository (**Code > Download ZIP**) and unzip it.
+2. Make a ZIP of the `lifeplanner-architect` folder (the folder itself must be inside the ZIP).
+3. In Claude, open **Customize > Skills**, add a skill and upload that ZIP.
 
-The result is a mobile-first, local-first planner designed to live on your phone's Home Screen.
+## Example prompts
 
-No coding experience required.
+- "I want an app on my phone to keep track of my tasks and habits."
+- "I just need a simple to-do list on my phone."
+- "This is my planner app. Add tags to the tasks, without losing what I already have."
 
-## How It Works
+## Files
 
-<img src="assets/00-workflow.jpg" alt="00 - How It Works Workflow" width="100%" />
+```
+lifeplanner-architect/
+  SKILL.md                     the workflow
+  references/data-safety.md    data rules, and how to update an existing app
+  references/phone-limits.md   iPhone and Android limits, with sources and dates
+  references/publishing.md     publish, install, update, move
+  assets/data-core.js          the data module copied into every app
+  scripts/check-data.mjs       checks export, import, migration and updates
+tests/
+  CRITERIA.md                  pass/fail criteria, written before the counted runs
+  old-app/                     a small planner without data-core.js, to test taking over its data
+  demo-app/                    a planner built on data-core.js, for the tests
+  mutation-check.mjs           puts known bugs back and checks they are noticed
+  browser_test.py              the same data in a real browser
+CONTRIBUTING.md
+```
 
-Describe the system you want. Claude guides the process of designing and building your personalised planner.
+## Test results (2026-12-26)
 
-## Features
+**There is no evidence yet that this Skill does better than a good prompt.** A blind comparison was planned (36 builds in three conditions) and stopped early to limit usage. Nothing was graded.
 
-### 01 — Today View
+**Current version**, after fixing the bugs found in an external review:
 
-<img src="assets/01-today.jpg" alt="01 - Today Screen" width="100%" />
-
-*Daily task lists, quick-capture bar, and persistent habit streak tracking designed for immediate action.*
-
-### 02 — Habits & Consistency
-
-<img src="assets/02-habits.jpg" alt="02 - Habits Screen" width="100%" />
-
-*A 7-day visual grid to track multiple habits, monitor weekly completion rates, and protect your streak.*
-
-### 03 — Focus Tools
-
-<img src="assets/03-tools.jpg" alt="03 - Tools Screen" width="100%" />
-
-*Integrated 25-minute Pomodoro timer, rapid scratchpad, daily reflection journal, and local backup utility.*
-
-### 04 — Privacy & Settings
-
-<img src="assets/04-settings.jpg" alt="04 - Settings Screen" width="100%" />
-
-*100% offline local storage, JSON backup export/restore, dark mode, and customizable accent themes.*
-
----
-
-## Built Around Your Needs
-
-Lifeplanner Architect is designed around a few fundamental principles:
-
-| Principle | Description |
+| Test | Result |
 |---|---|
-| Personalisation | A planner adapted to your routines and priorities. |
-| Simplicity | A straightforward interface without unnecessary distractions. |
-| Privacy | Your information stays under your control. |
-| Accessibility | No programming experience needed to get started. |
-| Flexibility | A system that can evolve as your needs change. |
+| `check-data.mjs` on the demo app: migrations, renamed lists, deleted items, damaged data, failed migration, two windows, bad files, service worker | 35 of 35 checks passed |
+| `mutation-check.mjs`: 27 known bugs put back one at a time | all 27 noticed |
+| `browser_test.py`: real storage in Chromium, an old app updated in place, offline, two windows, repair, backup file | all 16 checks passed |
 
-## Privacy & Data Ownership
+**Previous version** (not repeated since, so treat as indicative; builds made by Claude Opus 5.6 with the Skill):
 
-The planner follows a local-first approach:
+| Test | Result |
+|---|---|
+| Finished builds passing the data check of that time | 6 of 6 |
+| Builds for scenarios 1-3 opening at 320 px without errors or sideways scrolling | 5 of 5 |
+| Old app with data updated by a build | 2 of 2 (one was a pilot) |
+| Skill chosen when it should be / should not be | 12 of 12 / 0 of 9, with an earlier description |
 
-- Data is stored locally on your device.
-- No account is required.
-- No cloud synchronisation is required.
-- JSON export and restore functionality provides data portability.
-- Offline use is a core design objective.
+To run the tests yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Important:** Keep independent backups of important information. Physical-device compatibility and behaviour should be verified before relying on the planner as your only data store.
+## Known limits
 
-## Installation
-
-1. Open the `lifeplanner-architect` skill folder.
-2. Read the `SKILL.md` file.
-3. Follow the instructions for installing the skill in your Claude environment.
-4. Describe the planner you want to create.
-5. Let Claude guide you through the building process.
-
-## Project Status
-
-Lifeplanner Architect is an evolving project.
-
-The focus is on improving reliability, documentation, usability and the overall experience through testing and feedback.
-
-## Roadmap
-
-- [x] Develop the initial Lifeplanner Architect skill.
-- [x] Create the first planner feature set.
-- [x] Implement local-first data management and backup workflows.
-- [ ] Expand testing across devices and browsers.
-- [ ] Improve onboarding and documentation.
-- [ ] Refine features based on user feedback.
+- **Never tested on a real iPhone or Android phone, or in Safari.** Only Chromium was used.
+- Not checked across builds: contrast, touch target size, large text, number of questions. Other Claude models were not tried.
+- On iPhone, no way of importing a calendar file is guaranteed.
+- No app has been built with the current version of the instructions yet.
+- Phone and hosting rules change. Dates are in the reference files.
+- Nothing makes data impossible to lose. Keep backup files.
 
 ## Contributing
 
-Ideas, suggestions and constructive feedback are welcome.
-
-If you find a problem or have an idea for improvement, feel free to open an issue or contribute to the project.
+Ideas, bug reports and tests on real phones are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This project is distributed under the MIT License.
-
----
-
-<div align="center">
-
-  **Your system. Your routines. Your life.**
-
-  <sub>Built with Claude. Designed for everyday life.</sub>
-
-</div>
+MIT. See [LICENSE](LICENSE).
