@@ -13,50 +13,42 @@
 
 ---
 
-## Why Lifeplanner Architect?
+## What is Lifeplanner Architect?
 
-Most planner apps lock you into rigid workflows, monthly subscriptions, or cloud accounts. **Lifeplanner Architect** turns Claude into your personal app builder—guiding you through designing a custom task and habit planner that lives directly on your phone.
-
-| Feature | What you get |
-| :--- | :--- |
-| **Home Screen Ready** | Track tasks and daily habits right from your phone's Home Screen. |
-| **Local-First Privacy** | Your data stays exclusively on your device, with built-in backup and restore. |
-| **Offline by Design** | Built to work reliably without an internet connection. |
-| **Zero Coding** | Describe your routine and preferences in plain language—no setup required. |
+**Lifeplanner Architect** is a local-first, offline-ready mobile planner app built entirely with Claude. It turns plain-language routines into a customized productivity environment right on your phone's Home Screen—with zero servers, zero tracking, and zero code.
 
 ---
 
-## Preview
+## How It Works
 
-<div align="center">
-  <img src="assets/home.jpg" alt="Home" width="23%" />
-  <img src="assets/habits.jpg" alt="Habits" width="23%" />
-  <img src="assets/tools.jpg" alt="Tools" width="23%" />
-  <img src="assets/settings.jpg" alt="Settings" width="23%" />
-</div>
+<img src="assets/00-workflow.jpg" alt="00 - How It Works Workflow" width="100%" />
 
 ---
 
-## Quick Start
+## Feature Tour
 
-1. **Copy the skill** into your Claude environment (e.g., `.claude/skills/` or upload the skill file directly).
-2. **Start a conversation** and describe how you like to plan your day (tasks, habits, streaks, priorities).
-3. **Iterate & install** your generated planner on your phone's Home Screen.
+### 01 • Today View
+<img src="assets/01-today.jpg" alt="01 - Today Screen" width="100%" />
 
-> [!TIP]
-> Since all data is stored locally, export a backup before making major layout changes or switching devices.
+*Daily task lists, quick-capture bar, and persistent habit streak tracking designed for immediate action.*
 
-<details>
-<summary><strong>Repository Structure</strong></summary>
+---
 
-```text
-claude-skills/
-├── assets/
-│   ├── banner.jpg
-│   ├── home.jpg
-│   ├── habits.jpg
-│   ├── tools.jpg
-│   └── settings.jpg
-├── lifeplanner-architect/
-│   └── SKILL.md
-└── README.md
+### 02 • Habits & Consistency
+<img src="assets/02-habits.jpg" alt="02 - Habits Screen" width="100%" />
+
+*A 7-day visual grid to track multiple habits, monitor weekly completion rates, and protect your streak.*
+
+---
+
+### 03 • Focus Tools
+<img src="assets/03-tools.jpg" alt="03 - Tools Screen" width="100%" />
+
+*Integrated 25-minute Pomodoro timer, rapid scratchpad, daily reflection journal, and local backup utility.*
+
+---
+
+### 04 • Privacy & Settings
+<img src="assets/04-settings.jpg" alt="04 - Settings Screen" width="100%" />
+
+*100% offline local storage, JSON backup export/restore, dark mode, and customizable accent themes.*
