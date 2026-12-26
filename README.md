@@ -29,7 +29,7 @@
 **Planner Architect is a Skill for [Claude](https://claude.ai)**: a folder of instructions and tools that teaches Claude to build one thing well. Here, that thing is a small personal planner, made for you and kept safe when you change it later. Claude replies in your language.
 
 > [!NOTE]
-> This is an early version. It has been tested in a desktop browser (Chromium), **not yet on a real iPhone or Android phone**.
+> This is an early version. The demo has been tested in a desktop browser (Chromium) and tried by hand on one real iPhone. **It has not been tried on Android yet.**
 
 ## Try the demo
 
@@ -200,7 +200,9 @@ Run on 2026-12-26:
 | `check-data.mjs` on the demo | The same data checks, on the app shown on this page | 31 of 31 |
 | `demo_test.py` | Every function of the demo, small screens, large text, contrast, offline use | 21 of 21 |
 
-**Not tested yet:** real phones, Safari and other Claude models. The demo follows the current instructions, but Claude built it while working on this repository, not from a single message in a normal chat.
+**Tried by hand:** the demo on one iPhone, on 2026-12-26. No problems found.
+
+**Not tested yet:** Android phones, automatic tests in Safari, and other Claude models. The demo follows the current instructions, but Claude built it while working on this repository, not from a single message in a normal chat.
 
 **There is no evidence yet that this skill does better than a good prompt.** A comparison was planned and stopped early to limit usage, before anything was graded.
 
@@ -245,7 +247,7 @@ docs/images/                    the pictures on this page
 
 ## Contributing
 
-Ideas and bug reports are welcome. The most useful help right now is **trying it on a real phone** and saying what happened. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the tests.
+Ideas and bug reports are welcome. The most useful help right now is **trying it on a real phone**, Android above all, and saying what happened. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the tests.
 
 ## License
 
