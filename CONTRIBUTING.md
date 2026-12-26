@@ -24,4 +24,4 @@ The `node` ones need Node 18 or later. The `python3` ones need `pip install play
 - An instruction goes into `SKILL.md` only if it changes the result. Keep it well under 500 lines.
 - Claims about phones or hosting need a link and the date you read it. Prefer Apple, WebKit, Google and the host itself. Say so when a source is weaker.
 - Original content only. No personal data, logos or course material.
-- Say what you did not test. A real iPhone or Android phone is the test this project needs most.
+- Say what you did not test. A real phone, Android above all, is the test this project needs most.
