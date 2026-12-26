@@ -113,7 +113,8 @@ Build me an app to organize my university exams and study sessions.
 **Ask for extra tools and a style**
 
 ```text
-Build me a planner app with tasks, habits, a 25-minute focus timer and quick notes. Dark background, terracotta accent.
+Build me a planner app with tasks, habits, a 25-minute focus timer and quick notes.
+Dark background, terracotta accent.
 ```
 
 **Change an app you already use** (export a backup first and attach the app's files)
