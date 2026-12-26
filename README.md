@@ -1,9 +1,19 @@
-# claude-skills
+![claude-skills: open-source skills built from real student problems](cover.png)
 
-Open-source Claude skills built from real student problems: studying, planning and business ideas.
+![License: MIT](https://img.shields.io/badge/license-MIT-1f8a5f) ![Status: beta](https://img.shields.io/badge/status-beta-ffd24a)
 
-## Skills
+## 🗂️ Lifeplanner Architect
 
-**[Lifeplanner Architect](lifeplanner-architect-repo/lifeplanner-architect-repo/)** (beta): helps people who don't code build a personal planner app for their phone. Not yet tested on a real phone.
+**Build your own planner app, without writing code.**
 
-This is an independent project, not affiliated with Anthropic.
+- ✅ Tasks and habits on your phone's Home Screen
+- 🔒 Your data stays on your phone, with backup and restore
+- ✈️ Designed to work offline
+
+**[⬇️ Download](https://github.com/andreadesossi/claude-skills/releases)** · **[📖 How it works](lifeplanner-architect-repo/lifeplanner-architect-repo/)**
+
+> **Beta:** not yet tested on a real iPhone or Android phone. Keep backups.
+
+---
+
+Independent project, not affiliated with Anthropic.
