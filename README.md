@@ -1,77 +1,196 @@
-# Claude Skills
+<p align="center">
+  <img src="docs/images/banner.jpg" alt="Planner Architect, a Claude Skill: build your own planner app, without writing code. Four phone screens show Today, Habits, Tools and Settings." width="100%">
+</p>
 
-Free, open-source Skills for Claude by Andrea De Sossi.
+<h1 align="center">Planner Architect</h1>
 
-| Skill | What it does | Status |
-|---|---|---|
-| [Lifeplanner Architect](lifeplanner-architect/SKILL.md) | Helps people who don't code build their own planner app for the phone's Home Screen | Early version, not yet tried on a real phone |
+<p align="center">
+  <b>Tell Claude about your routine. Get a planner app for your phone.</b><br>
+  Opens from the Home Screen, works offline, keeps your data on your phone.
+</p>
 
-# Lifeplanner Architect
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C8603A" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/status-early%20version-1B1A17" alt="Status: early version">
+  <img src="https://img.shields.io/badge/coding-not%20needed-C8603A" alt="No coding needed">
+</p>
 
-Build your own planner with Claude: a small web app that opens from your phone's Home Screen, works offline, and is built to keep its data through updates. No coding needed.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#what-to-say-to-claude">What to say</a> ·
+  <a href="#what-you-can-get">Features</a> ·
+  <a href="#limits-to-know-first">Limits</a> ·
+  <a href="#tests">Tests</a>
+</p>
 
-This is an independent project. It is not affiliated with, endorsed by or sponsored by Anthropic.
+---
 
-## Who it is for
+**Planner Architect is a Skill for [Claude](https://claude.ai)**: a folder of instructions and tools that teaches Claude to build one thing well. Here, that thing is a small personal planner, made for you and kept safe when you change it later. Claude replies in your language.
 
-Anyone who uses Claude, doesn't program, and wants their own planner. Claude replies in your language.
+> [!NOTE]
+> This is an early version. It has been tested in a desktop browser (Chromium), **not yet on a real iPhone or Android phone**.
 
-## What it does
+## How it works
 
-- Builds tasks and habits with a "Today" screen. Goals, a calendar view and study planning are added only if you ask.
-- Tells you the limits first: no reliable reminders of its own, data only on your phone, backups needed.
-- Gives every app the same data module: versioned data, migrations, automatic safety copies, readable backup files, import with a preview.
-- Updates an app that already holds your data without starting over.
-- Explains how to publish it for free, install it and update it.
+<img src="docs/images/00-workflow.jpg" alt="From prompt to app: describe your routine, the skill generates the app, install it on the Home Screen, use it offline." width="100%">
 
-Not included: accounts, sync between devices, payments, team features, app stores.
+| Step | You | Claude |
+|:-:|---|---|
+| **1** | Describe the planner you want | Explains the limits and asks at most 3 questions |
+| **2** | Wait | Builds the app and checks that your data would survive updates |
+| **3** | Follow the steps to publish it for free | Guides you one action at a time |
+| **4** | Add it to your Home Screen and use it | Changes it whenever you ask, keeping your data |
 
 ## Install
 
-You need Claude with Skills and code execution turned on.
+You need a Claude account with **code execution** turned on (**Settings > Capabilities**).
 
-1. Download this repository (**Code > Download ZIP**) and unzip it.
-2. Make a ZIP of the `lifeplanner-architect` folder (the folder itself must be inside the ZIP).
-3. In Claude, open **Customize > Skills**, add a skill and upload that ZIP.
+1. On this page, choose **Code > Download ZIP** and unzip it.
+2. Inside, find the folder named `planner-architect` and compress **that folder** into a new ZIP. On a Mac: right-click > **Compress**. On Windows: right-click > **Compress to ZIP file**.
+3. In Claude, upload the new ZIP:
+   - if the sidebar shows **Plugins**: **Plugins > Add > Upload plugin**;
+   - if the sidebar shows **Customize**: **Customize > Skills > + > Create skill > Upload a skill**.
+4. Open a new chat and use one of the messages below.
 
-## Example prompts
+Menu names change. If yours look different, see [Claude's guide to using skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-- "I want an app on my phone to keep track of my tasks and habits."
-- "I just need a simple to-do list on my phone."
-- "This is my planner app. Add tags to the tasks, without losing what I already have."
+<details>
+<summary><b>Upload refused?</b></summary>
+<br>
 
-## Files
+The ZIP must contain the `planner-architect` folder, and `SKILL.md` must be directly inside that folder:
 
 ```
-lifeplanner-architect/
-  SKILL.md                     the workflow
-  references/data-safety.md    data rules, and how to update an existing app
-  references/phone-limits.md   iPhone and Android limits, with sources and dates
-  references/publishing.md     publish, install, update, move
-  assets/data-core.js          the data module copied into every app
-  scripts/check-data.mjs       checks export, import, migration and updates
-tests/
-  CRITERIA.md                  pass/fail criteria, written before the counted runs
-  old-app/                     a small planner without data-core.js, to test taking over its data
-  demo-app/                    a planner built on data-core.js, for the tests
-  mutation-check.mjs           puts known bugs back and checks they are noticed
-  browser_test.py              the same data in a real browser
-CONTRIBUTING.md
+planner-architect.zip
+└── planner-architect/
+    ├── SKILL.md
+    ├── assets/
+    ├── references/
+    └── scripts/
 ```
 
-## Test results (2026-12-26)
+The usual mistake is uploading the ZIP of the whole repository.
 
-**There is no evidence yet that this Skill does better than a good prompt.** A blind comparison was planned (36 builds in three conditions) and stopped early to limit usage. Nothing was graded.
+</details>
 
-**Current version**, after fixing the bugs found in an external review:
+<details>
+<summary><b>Using Claude Code?</b></summary>
+<br>
 
-| Test | Result |
-|---|---|
-| `check-data.mjs` on the demo app: migrations, renamed lists, deleted items, damaged data, failed migration, two windows, bad files, service worker | 35 of 35 checks passed |
-| `mutation-check.mjs`: 27 known bugs put back one at a time | all 27 noticed |
-| `browser_test.py`: real storage in Chromium, an old app updated in place, offline, two windows, repair, backup file | all 16 checks passed |
+From the unzipped repository folder:
 
-**Previous version** (not repeated since, so treat as indicative; builds made by Claude Opus 5.6 with the Skill):
+```bash
+mkdir -p ~/.claude/skills
+cp -r planner-architect ~/.claude/skills/
+```
+
+Then start `claude` and type `/planner-architect`, or just describe the app you want.
+
+</details>
+
+## What to say to Claude
+
+There are no commands to learn. Copy a message, change the details, send it. If Claude doesn't pick up the skill by itself, start with "Use the planner-architect skill".
+
+**Build a planner**
+
+```text
+I want an app on my phone to keep track of my tasks and habits.
+```
+
+**Keep it minimal**
+
+```text
+I just need a simple to-do list app on my phone.
+```
+
+**Plan your studies**
+
+```text
+Build me an app to organize my university exams and study sessions.
+```
+
+**Ask for extra tools and a style**
+
+```text
+Build me a planner app with tasks, habits, a 25-minute focus timer and quick notes. Dark background, terracotta accent.
+```
+
+**Change an app you already use** (export a backup first and attach the app's files)
+
+```text
+This is my planner app. Add tags to the tasks, without losing what I already have.
+```
+
+## What you can get
+
+The pictures below are **design concepts, not screenshots** of a finished app. Yours will look different, because it is built from what you ask.
+
+### Today
+
+<img src="docs/images/01-today.jpg" alt="Concept of the Today screen: habit progress, a task list with times, and a bar to add a task." width="100%">
+
+Always the first screen: today's tasks and habits, and a quick way to add a task.
+
+### Habits
+
+<img src="docs/images/02-habits.jpg" alt="Concept of the Habits screen: weekly completion and a seven-day grid for each habit." width="100%">
+
+One tap to check in. Every check-in is saved by day, so the app can show your week.
+
+### Tools
+
+<img src="docs/images/03-tools.jpg" alt="Concept of the Tools screen: focus timer, quick note, streak calculator, daily reflection and data export." width="100%">
+
+Extras such as a focus timer or quick notes are **added only if you ask**. So are goals, a calendar view and study planning.
+
+### Settings
+
+<img src="docs/images/04-settings.jpg" alt="Concept of the Settings screen: export, restore, appearance and preferences." width="100%">
+
+Export a backup file, import it with a preview, and go back to an automatic safety copy.
+
+> [!IMPORTANT]
+> This concept also shows **Daily reminders** and a **Home Screen Widget**. The apps built with this skill **can't do either**. For alerts, Claude can make a file for your phone's calendar instead.
+
+### At a glance
+
+| Included | Only if you ask | Not possible here |
+|---|---|---|
+| Today screen, tasks, habits | Goals | Its own reminders |
+| Works offline | Calendar view, calendar file | Home Screen widgets |
+| Light and dark mode | Exams and study sessions | Accounts and sync between devices |
+| Backup file, import with preview | Focus timer, notes | Teams, payments |
+| Automatic safety copies | Your own colors and style | App Store and Google Play |
+
+## Limits to know first
+
+- **Your data lives only on your phone.** If you lose the phone or delete the app, it is gone unless you saved a backup file. Nothing makes data impossible to lose.
+- **Install the app before typing anything in.** On iPhone, the Home Screen app doesn't see what you entered in Safari.
+- **The app can't reliably send reminders.** The calendar file is the way around, but on iPhone no way of importing it is guaranteed.
+- **On a free GitHub account the app's files are public.** Your planner data is not in them.
+
+The reasons, with sources and dates, are in [phone-limits.md](planner-architect/references/phone-limits.md).
+
+## Tests
+
+Run again on 2026-12-26 after the files were reorganized:
+
+| Test | What it covers | Result |
+|---|---|:-:|
+| `check-data.mjs` | Updates, damaged data, failed updates, wrong files, offline files | 35 of 35 |
+| `mutation-check.mjs` | Puts 27 known bugs back, one at a time, to prove the checks notice | 27 of 27 |
+| `browser_test.py` | Real browser storage: updating an old app, offline use, two windows, backup | 16 of 16 |
+
+**Not tested yet:** real phones, Safari, other Claude models, and a complete app built with the current instructions.
+
+**There is no evidence yet that this skill does better than a good prompt.** A comparison was planned and stopped early to limit usage, before anything was graded.
+
+<details>
+<summary><b>Results from the previous version</b></summary>
+<br>
+
+Not repeated since, so treat them as indicative. Apps were built by Claude Opus 5.6 with the skill.
 
 | Test | Result |
 |---|---|
@@ -80,21 +199,34 @@ CONTRIBUTING.md
 | Old app with data updated by a build | 2 of 2 (one was a pilot) |
 | Skill chosen when it should be / should not be | 12 of 12 / 0 of 9, with an earlier description |
 
-To run the tests yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Not checked across builds: contrast, touch target size, large text, number of questions. The scenarios and criteria are in [CRITERIA.md](tests/CRITERIA.md).
 
-## Known limits
+</details>
 
-- **Never tested on a real iPhone or Android phone, or in Safari.** Only Chromium was used.
-- Not checked across builds: contrast, touch target size, large text, number of questions. Other Claude models were not tried.
-- On iPhone, no way of importing a calendar file is guaranteed.
-- No app has been built with the current version of the instructions yet.
-- Phone and hosting rules change. Dates are in the reference files.
-- Nothing makes data impossible to lose. Keep backup files.
+## What's in this repository
+
+```
+planner-architect/              the skill: this is the folder to upload
+├── SKILL.md                    the instructions Claude follows
+├── assets/data-core.js         the data module copied into every app
+├── references/
+│   ├── data-safety.md          data rules, and how to update an existing app
+│   ├── phone-limits.md         iPhone and Android limits, with sources
+│   └── publishing.md           publish, install, update, move
+└── scripts/check-data.mjs      checks export, import and updates
+tests/
+├── demo-app/                   a small planner built on data-core.js
+├── old-app/                    an older planner, to test taking over its data
+├── CRITERIA.md                 pass/fail criteria
+├── mutation-check.mjs
+└── browser_test.py
+docs/images/                    the pictures on this page
+```
 
 ## Contributing
 
-Ideas, bug reports and tests on real phones are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas and bug reports are welcome. The most useful help right now is **trying it on a real phone** and saying what happened. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the tests.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 Andrea De Sossi. Independent project, not affiliated with, endorsed by or sponsored by Anthropic.

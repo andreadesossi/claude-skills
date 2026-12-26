@@ -7,7 +7,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
-const here = dirname(fileURLToPath(import.meta.url)), skill = join(here, "../lifeplanner-architect");
+const here = dirname(fileURLToPath(import.meta.url)), skill = join(here, "../planner-architect");
 const CORE = "data-core.js", CONFIG = "data-config.js", SW = "sw.js";
 const bugs = [
   ["A deletion markers lost on rename", CORE, "for (const h of homes) (markers[h] ??= [])", "for (const h of homes) if (h === name) (markers[h] ??= [])"],

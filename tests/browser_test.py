@@ -10,7 +10,7 @@ def check(name, ok, info=""):
     global fails; fails += not ok; print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else f"\n        {info}"))
 def publish(src, edit=None):
     shutil.rmtree(site, ignore_errors=True); shutil.copytree(src, site)
-    if src.name == "demo-app": shutil.copy(here.parent / "lifeplanner-architect/assets/data-core.js", site)
+    if src.name == "demo-app": shutil.copy(here.parent / "planner-architect/assets/data-core.js", site)
     for file, a, b in edit or []:
         t = (site / file).read_text(); assert a in t, (file, a); (site / file).write_text(t.replace(a, b, 1))
     stamp[0] += 60  # each release gets a later file date: after a git clone or unzip they are all equal, and the test server would answer "not modified"
