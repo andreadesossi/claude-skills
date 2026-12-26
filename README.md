@@ -1,96 +1,164 @@
  <div align="center">
 
-  <img src="cover.png" alt="Claude Skills" width="100%" />
-
-  <h1>Claude Skills</h1>
-
-  **Practical tools. Thoughtful workflows.**
-
-  A growing collection of open-source Claude skills built around real problems — from planning and studying to turning ideas into useful tools.
+  <img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/banner.jpg" alt="Lifeplanner Architect Banner" width="100%" />
 
   <br />
 
-  ![Open Source](https://img.shields.io/badge/open%20source-MIT-8B75F5?style=flat-square)
-  ![Status](https://img.shields.io/badge/status-in%20development-7C8798?style=flat-square)
-  ![Claude](https://img.shields.io/badge/made%20for-Claude-D97757?style=flat-square)
+  <h1>Claude Skills</h1>
 
-  [Explore the skill](#featured-skill) · [Installation](#installation) · [Project principles](#project-principles)
+  **Small tools. Better workflows.**
+
+  An open-source collection of practical Claude skills, built to turn ideas into useful tools.
+
+  <br />
+
+  <img src="https://img.shields.io/badge/Platform-Claude%20Skills-D97757?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-MIT-8B75F5?style=flat-square" />
+  <img src="https://img.shields.io/badge/Status-Developing-8993A4?style=flat-square" />
+
+  <br /><br />
+
+  [Explore the project](#lifeplanner-architect) · [How it works](#how-it-works) · [Installation](#installation)
 
 </div>
 
 ---
 
-## What this repository is
+## About this repository
 
-**Claude Skills** is an independent, open-source collection of focused skills designed to help Claude handle practical tasks with clearer workflows and better results.
+Claude Skills is an independent collection of skills designed to make Claude more useful in everyday situations.
 
-The goal is simple: make useful capabilities easier to discover, understand and use — without unnecessary complexity.
+The idea is straightforward: identify a real problem, design a structured workflow around it, and make that workflow accessible to anyone.
 
-New skills may be added over time. Each project should solve a real problem, explain what it does, and make its limitations clear.
+No unnecessary complexity. No skills just for the sake of having more skills.
 
-## Featured skill
+Each project should be practical, understandable and transparent about what it can and cannot do.
 
-<a id="featured-skill"></a>
+---
 
-### Lifeplanner Architect
+<a id="lifeplanner-architect"></a>
 
-**Build a personal planner app with Claude — without having to write the app yourself.**
-
-Lifeplanner Architect guides Claude through creating a personal planning experience shaped around the way you organise your life.
-
-| Plan your day | Keep control of your data | Use it on the go |
-|---|---|---|
-| Organise tasks and habits in a planner designed for everyday use. | Local data storage with backup and restore workflows. | Mobile-first experience designed to work offline. |
-
-> **Beta notice:** The generated planner has not yet been verified on a physical iPhone or Android device. Keep an independent backup of important data and treat device compatibility as unverified.
+## 01 — Lifeplanner Architect
 
 <div align="center">
 
-  **[Browse Lifeplanner Architect](./lifeplanner-architect-repo/lifeplanner-architect-repo/)**
+  **Your life, organised around the way you actually live.**
 
 </div>
+
+Lifeplanner Architect is a Claude skill that guides users through building their own personal planner app using natural language.
+
+It is designed for people who want a personalised productivity system without needing to know how to code.
+
+### What can you build?
+
+- **Daily planning:** Organise tasks and manage your day.
+- **Habit tracking:** Monitor consistency and build routines.
+- **Focus tools:** Use a Pomodoro timer, scratchpad and reflection journal.
+- **Privacy controls:** Keep your data locally, with backup and restore options.
+- **Mobile experience:** Access your planner from your phone's Home Screen.
+
+---
+
+## How it works
+
+<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/00-workflow.jpg" alt="Lifeplanner Architect workflow" width="100%" />
+
+The skill guides Claude through the process of understanding your needs, designing your planner and building a personalised application.
+
+You describe what you need. Claude helps turn that description into a working planning environment.
+
+---
+
+## Inside the planner
+
+### 01 — Today
+
+<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/01-today.jpg" alt="Today view" width="100%" />
+
+Your daily command centre: tasks, quick capture and habit progress, all in one place.
+
+### 02 — Habits
+
+<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/02-habits.jpg" alt="Habits and consistency view" width="100%" />
+
+A visual weekly overview to track habits, monitor completion and build consistency over time.
+
+### 03 — Focus tools
+
+<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/03-tools.jpg" alt="Focus tools view" width="100%" />
+
+Pomodoro timer, scratchpad, daily reflection and backup utilities designed to keep everything in one environment.
+
+### 04 — Settings & privacy
+
+<img src="lifeplanner-architect-repo/lifeplanner-architect-repo/assets/04-settings.jpg" alt="Settings and privacy view" width="100%" />
+
+Local storage, JSON backup and restore, dark mode and custom accent themes.
+
+---
+
+## Privacy first
+
+Lifeplanner Architect follows a local-first approach.
+
+- Your planner data is stored locally.
+- No account or cloud synchronisation is required.
+- Backup and restore options help you retain control of your information.
+- The application is designed to work offline.
+
+> **Beta notice:** The planner has not yet been verified on physical iPhone and Android devices. Keep independent backups of important information.
+
+---
 
 ## Installation
 
-1. Open the [Lifeplanner Architect project folder](./lifeplanner-architect-repo/lifeplanner-architect-repo/).
-2. Read its `SKILL.md` and follow the installation instructions provided there.
-3. Open Claude in the supported environment and use the skill for a planner-building request.
+1. Open the [Lifeplanner Architect folder](lifeplanner-architect-repo/lifeplanner-architect-repo/).
+2. Read the `SKILL.md` file.
+3. Follow the installation instructions for your Claude environment.
+4. Start describing the planner you want to build.
 
-Follow the instructions in the skill itself: installation details can vary by Claude environment and may change over time.
+---
 
-## Project principles
+## Project philosophy
 
-| Principle | Description |
+| Principle | What it means |
 |---|---|
-| **Useful before impressive** | Every skill should address a concrete need, not add complexity for its own sake. |
-| **Clear about limitations** | Documentation should distinguish verified behaviour from assumptions and untested environments. |
-| **User control** | Projects should make important choices, data handling and recovery paths understandable. |
-| **Designed for real workflows** | Skills should be approachable, maintainable and useful beyond a one-off demo. |
+| Practicality | Solve real problems instead of adding unnecessary features. |
+| Accessibility | Make useful workflows available to people without coding experience. |
+| Transparency | Be clear about limitations and what has actually been tested. |
+| User control | Give users control over their data and their tools. |
+| Continuous improvement | Improve projects through feedback and real-world usage. |
 
-## Roadmap
+---
 
-This repository is intended to grow gradually. Future additions will be listed here when they are real, documented projects — not speculative announcements.
+## What's next?
 
-- [x] Publish the first featured skill: Lifeplanner Architect
-- [ ] Improve documentation and onboarding based on real usage
-- [ ] Add further skills when they are ready to be useful and maintained
+This repository will grow over time as new skills are developed and tested.
+
+The priority is quality over quantity: every new addition should have a clear purpose and provide genuine value.
+
+- [x] Publish Lifeplanner Architect
+- [ ] Improve documentation and onboarding
+- [ ] Collect feedback and refine existing skills
+- [ ] Develop additional practical Claude skills
+
+---
 
 ## Contributing
 
-Suggestions, bug reports and improvements are welcome. Before opening a contribution, please check the existing project documentation and describe the problem your change is intended to solve.
+Have an idea, suggestion or improvement?
 
-## License
-
-This repository is released under the [MIT License](LICENSE).
+Contributions and constructive feedback are welcome. The goal is to build useful open-source tools together.
 
 ---
 
 <div align="center">
 
-  <sub>Independent open-source project. Not affiliated with or endorsed by Anthropic.</sub>
+  **Built independently. Improved in the open.**
 
-  <sub>Built with care, improved in the open.</sub>
+  <sub>Released under the MIT License.</sub>
 
-</div>tings Screen" width="100%" />
+  <sub>Not affiliated with or endorsed by Anthropic.</sub>
 
-*100% offline local storage, JSON backup export/restore, dark mode, and customizable accent themes.*
+</div>
