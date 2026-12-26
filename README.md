@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Lifeplanner Architect Banner" width="100%" />
+  <img src="assets/banner.jpg" alt="Lifeplanner Architect Banner" width="100%" />
 
   <br /><br />
 
@@ -26,6 +26,17 @@ Most planner apps lock you into rigid workflows, monthly subscriptions, or cloud
 
 ---
 
+## Preview
+
+<div align="center">
+  <img src="assets/home.jpg" alt="Home" width="23%" />
+  <img src="assets/habits.jpg" alt="Habits" width="23%" />
+  <img src="assets/tools.jpg" alt="Tools" width="23%" />
+  <img src="assets/settings.jpg" alt="Settings" width="23%" />
+</div>
+
+---
+
 ## Quick Start
 
 1. **Copy the skill** into your Claude environment (e.g., `.claude/skills/` or upload the skill file directly).
@@ -35,21 +46,17 @@ Most planner apps lock you into rigid workflows, monthly subscriptions, or cloud
 > [!TIP]
 > Since all data is stored locally, export a backup before making major layout changes or switching devices.
 
----
+<details>
+<summary><strong>Repository Structure</strong></summary>
 
-## Preview
-
-<div align="center">
-  <img src="assets/home.jpg" alt="Home" width="23%" />
-  <img src="assets/habits.jpg" alt="Habits" width="23%" />
-  <img src="assets/tools.jpg" alt="Tools" width="23%" />
-  <img src="assets/settings.jpg" alt="Settings" width="23%" />
-</div>
 ```text
 claude-skills/
 ├── assets/
-│   ├── banner.svg
-│   └── preview.png
+│   ├── banner.jpg
+│   ├── home.jpg
+│   ├── habits.jpg
+│   ├── tools.jpg
+│   └── settings.jpg
 ├── lifeplanner-architect/
 │   └── SKILL.md
 └── README.md
